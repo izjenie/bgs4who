@@ -361,10 +361,10 @@
       <p>We are making progress beyond Jakarta: cardiac stenting services expanded from 54 districts and cities in 2020 to 210 today, while open-heart surgery is now available in 30 provinces, up from nine.</p>
       <p>The real measure of healthcare transformation is not how advanced our hospitals look, but how many more lives we can save. That is the ambition we must continue working towards.</p>
       <div class="photo-grid">
-        <button class="photo-open" type="button" data-full aria-label="View photo 1"><img src="assets/tokushukai/tokushukai-1.jpg" alt="President Prabowo Subianto greeting a physician at the Harapan Kita–Tokushukai Building" loading="lazy"></button>
-        <button class="photo-open" type="button" data-full aria-label="View photo 2"><img src="assets/tokushukai/tokushukai-2.jpg" alt="Minister Budi Gunadi Sadikin presenting surgical robotic equipment" loading="lazy"></button>
-        <button class="photo-open" type="button" data-full aria-label="View photo 3"><img src="assets/tokushukai/tokushukai-3.jpg" alt="President Prabowo and Minister Budi inspecting a robotic surgery system" loading="lazy"></button>
-        <button class="photo-open" type="button" data-full aria-label="View photo 4"><img src="assets/tokushukai/tokushukai-4.jpg" alt="President Prabowo arriving at the Harapan Kita–Tokushukai Building" loading="lazy"></button>
+        <button class="photo-open" type="button" aria-label="View photo 1"><img src="assets/tokushukai/tokushukai-1.jpg" alt="President Prabowo Subianto greeting a physician at the Harapan Kita–Tokushukai Building" loading="lazy"></button>
+        <button class="photo-open" type="button" aria-label="View photo 2"><img src="assets/tokushukai/tokushukai-2.jpg" alt="Minister Budi Gunadi Sadikin presenting surgical robotic equipment" loading="lazy"></button>
+        <button class="photo-open" type="button" aria-label="View photo 3"><img src="assets/tokushukai/tokushukai-3.jpg" alt="President Prabowo and Minister Budi inspecting a robotic surgery system" loading="lazy"></button>
+        <button class="photo-open" type="button" aria-label="View photo 4"><img src="assets/tokushukai/tokushukai-4.jpg" alt="President Prabowo arriving at the Harapan Kita–Tokushukai Building" loading="lazy"></button>
       </div>
       <p class="tags">#BGS4WHO #Tokushukai #IndonesiaJapan #BilateralCooperation #GlobalHealthPartnership</p>
     </div>
@@ -594,8 +594,8 @@
     if(!img || !photos.length) return;
     lbIndex=(i%photos.length+photos.length)%photos.length;
     var p=photos[lbIndex];
-    img.src=p.dataset.full;
     var inner=p.querySelector('img');
+    img.src=p.dataset.full || (inner ? inner.getAttribute('src') : '');
     img.alt=inner ? inner.alt : '';
   }
   function sync(){
